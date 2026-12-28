@@ -1,15 +1,130 @@
 {
-  "script-1.py": ["future_info"],
-  "script-2.py": ["preprocessing_before_split"],
-  "script-3.py": ["tiny_eval_set"],
-  "script-4.py": ["best_of_many", "test_used_for_selection"],
-  "script-5.py": ["test_used_for_selection"],
-  "script-6.py": ["target_leakage"],
-  "script-7.py": ["group_leakage"],
-  "script-8.py": ["zero_costs"],
-  "script-9.py": ["same_bar_trading"],
-  "script-10.py": [],
-  "script-11.py": [],
-  "script-12.py": [],
-  "script-13.py": []
+  "script-1.py": {
+    "flaws": [
+      {
+        "type": "future_info",
+        "lines": [
+          12
+        ],
+        "reason": "Future information used as a feature"
+      }
+    ]
+  },
+  "script-2.py": {
+    "flaws": [
+      {
+        "type": "preprocessing_before_split",
+        "lines": [
+          12
+        ],
+        "reason": "Scaler fitted before train-test split"
+      }
+    ]
+  },
+  "script-3.py": {
+    "flaws": [
+      {
+        "type": "tiny_eval_set",
+        "lines": [
+          13
+        ],
+        "reason": "Test set contains only 10 samples"
+      }
+    ]
+  },
+  "script-4.py": {
+    "flaws": [
+      {
+        "type": "best_of_many",
+        "lines": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "reason": "Best of 20 configurations selected"
+      },
+      {
+        "type": "test_used_for_selection",
+        "lines": [
+          23
+        ],
+        "reason": "Test set used to select the best configuration"
+      }
+    ]
+  },
+  "script-5.py": {
+    "flaws": [
+      {
+        "type": "test_used_for_selection",
+        "lines": [
+          21
+        ],
+        "reason": "Test set used for model selection"
+      }
+    ]
+  },
+  "script-6.py": {
+    "flaws": [
+      {
+        "type": "target_leakage",
+        "lines": [
+          10
+        ],
+        "reason": "Target column included in input features"
+      }
+    ]
+  },
+  "script-7.py": {
+    "flaws": [
+      {
+        "type": "group_leakage",
+        "lines": [
+          7
+        ],
+        "reason": "Related groups can appear in both train and test sets"
+      }
+    ]
+  },
+  "script-8.py": {
+    "flaws": [
+      {
+        "type": "zero_costs",
+        "lines": [
+          12
+        ],
+        "reason": "Backtest ignores transaction costs"
+      }
+    ]
+  },
+  "script-9.py": {
+    "flaws": [
+      {
+        "type": "same_bar_trading",
+        "lines": [
+          14
+        ],
+        "reason": "Uses same-day signal and return"
+      }
+    ]
+  },
+  "script-10.py": {
+    "flaws": []
+  },
+  "script-11.py": {
+    "flaws": []
+  },
+  "script-12.py": {
+    "flaws": []
+  },
+  "script-13.py": {
+    "flaws": []
+  }
 }

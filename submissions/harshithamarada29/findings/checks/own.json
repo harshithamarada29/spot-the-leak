@@ -1,0 +1,133 @@
+{
+  "script-1.py": {
+    "flaws": [
+      {
+        "type": "future_info",
+        "lines": [
+          12,
+          13
+        ],
+        "reason": "shift(-1) puts a later row's value on this row; shift(-1) puts a later row's value on this row"
+      }
+    ]
+  },
+  "script-10.py": {
+    "flaws": []
+  },
+  "script-11.py": {
+    "flaws": []
+  },
+  "script-12.py": {
+    "flaws": []
+  },
+  "script-13.py": {
+    "flaws": []
+  },
+  "script-2.py": {
+    "flaws": [
+      {
+        "type": "preprocessing_before_split",
+        "lines": [
+          12
+        ],
+        "reason": "Preprocessing is fitted before the train-test split"
+      }
+    ]
+  },
+  "script-3.py": {
+    "flaws": [
+      {
+        "type": "tiny_eval_set",
+        "lines": [
+          12,
+          13,
+          14
+        ],
+        "reason": "only 10 test rows: an 80% score could be off by about 25 points"
+      }
+    ]
+  },
+  "script-4.py": {
+    "flaws": [
+      {
+        "type": "best_of_many",
+        "lines": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "reason": "Code tries 20 or more configurations and selects the best result"
+      },
+      {
+        "type": "test_used_for_selection",
+        "lines": [
+          23
+        ],
+        "reason": "Test-set score is calculated inside a loop used to select the best model"
+      }
+    ]
+  },
+  "script-5.py": {
+    "flaws": [
+      {
+        "type": "test_used_for_selection",
+        "lines": [
+          21
+        ],
+        "reason": "Test-set score is calculated inside a loop used to select the best model"
+      }
+    ]
+  },
+  "script-6.py": {
+    "flaws": [
+      {
+        "type": "target_leakage",
+        "lines": [
+          10
+        ],
+        "reason": "Target variable y is included in the feature matrix X"
+      }
+    ]
+  },
+  "script-7.py": {
+    "flaws": [
+      {
+        "type": "group_leakage",
+        "lines": [
+          7
+        ],
+        "reason": "Group identifiers are included in X and ordinary random splitting is used"
+      }
+    ]
+  },
+  "script-8.py": {
+    "flaws": [
+      {
+        "type": "zero_costs",
+        "lines": [
+          12
+        ],
+        "reason": "Backtest uses lagged signals but does not deduct transaction costs"
+      }
+    ]
+  },
+  "script-9.py": {
+    "flaws": [
+      {
+        "type": "same_bar_trading",
+        "lines": [
+          14
+        ],
+        "reason": "Signal and return are multiplied without a time shift"
+      }
+    ]
+  }
+}
